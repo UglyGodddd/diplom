@@ -28,10 +28,11 @@ class PostSerializer(serializers.ModelSerializer):
     images = PostImageSerializer(many=True, read_only=True)
     comments = CommentSerializer(many=True, read_only=True)
     text = serializers.CharField()
+    image = serializers.ImageField(required=False)
 
     class Meta:
         model = Post
-        fields = ['id', 'author', 'text', 'created_at', 'likes_count', 'images', 'comments']
+        fields = ['id', 'author', 'text', 'created_at', 'likes_count', 'images', 'comments', 'image']
 
 
 class LikeSerializer(serializers.ModelSerializer):
